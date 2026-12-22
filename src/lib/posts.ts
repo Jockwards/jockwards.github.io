@@ -4,11 +4,11 @@ import { isLocale, localePath, tagLabel, type Locale } from "./i18n";
 export type Post = CollectionEntry<"posts">;
 
 export const TAG_COLORS: Record<string, string> = {
-  teknologi: "#3b82f6",
-  personligt: "#22c55e",
-  foto: "#eab308",
-  övrigt: "#a855f7",
-  recensioner: "#f97316",
+  teknologi: "#8ea8c3",
+  personligt: "#b4d7cd",
+  foto: "#ffeeb3",
+  övrigt: "#c49a6c",
+  recensioner: "#f47321",
 };
 
 export type TagInfo = {

@@ -66,7 +66,6 @@ const navItems = [
     label: copy.nav.readingList,
     active: currentPath.startsWith(readingListPath),
   },
-  { href: meta.feedPath, label: copy.nav.rss, active: currentPath === meta.feedPath },
 ];
 
 const alternateEntries = Object.entries(alternates).filter(
@@ -189,7 +188,35 @@ function isActive(href: string): boolean {
               data-light-label={copy.switchToLight}
               data-dark-label={copy.switchToDark}
             >
-              <span class="theme-icon" aria-hidden="true">🌙</span>
+              <svg
+                class="theme-icon theme-icon-sun"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <svg
+                class="theme-icon theme-icon-moon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
             </button>
           </div>
         </div>
@@ -215,17 +242,17 @@ function isActive(href: string): boolean {
       </main>
 
       <footer class="footer">
-        <p>
-          <span class="terminal-prompt">jocke@internet:~$</span> uptime: {buildTime}
-        </p>
+        <p>{meta.siteTitle} · {buildTime}</p>
+        <div class="footer-links">
+          <a href={meta.feedPath} class="footer-link">{copy.rss}</a>
+          <a href="/sitemap.xml" class="footer-link">{copy.sitemap}</a>
+        </div>
       </footer>
     </div>
 
     <script>
       const themeToggle =
         document.querySelector<HTMLButtonElement>("#theme-toggle");
-      const themeIcon =
-        themeToggle?.querySelector<HTMLElement>(".theme-icon") ?? null;
       const lightLabel =
         themeToggle?.dataset.lightLabel || "Växla till ljust tema";
       const darkLabel =
@@ -238,9 +265,6 @@ function isActive(href: string): boolean {
           "aria-label",
           light ? darkLabel : lightLabel,
         );
-        if (themeIcon) {
-          themeIcon.textContent = light ? "☀️" : "🌙";
-        }
       }
 
       themeToggle?.addEventListener("click", () => {

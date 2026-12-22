@@ -1,9 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PostCard from "../PostCard.astro";
-import TagFilter from "../TagFilter.astro";
-import { allAlternates, ui, type Locale } from "../../lib/i18n";
-import { getPosts, getTags } from "../../lib/posts";
+import PostArticle from "../PostArticle.astro";
+import {
+  allAlternates,
+  LOCALE_META,
+  ui,
+  type Locale,
+} from "../../lib/i18n";
+import { getPosts, postPath } from "../../lib/posts";
 
 interface Props {
   lang?: Locale;
@@ -11,8 +15,9 @@ interface Props {
 
 const { lang = "sv" } = Astro.props;
 const copy = ui[lang];
+const meta = LOCALE_META[lang];
 const posts = await getPosts(lang);
-const tags = await getTags(lang);
+const recentPosts = posts.slice(0, 3);
 ---
 
 <BaseLayout
@@ -21,17 +26,50 @@ const tags = await getTags(lang);
   lang={lang}
   alternates={allAlternates("/")}
 >
-  <section aria-labelledby="latest-heading">
-    <h1 id="latest-heading" class="section-header">{copy.latestPosts}</h1>
-    <TagFilter tags={tags} lang={lang} />
-    <div class="posts-container">
-      {
-        posts.length > 0 ? (
-          posts.map((post) => <PostCard post={post} headingLevel="h2" />)
-        ) : (
-          <p>{copy.noPosts}</p>
-        )
-      }
-    </div>
+  <h1 class="visually-hidden">{meta.siteTitle}</h1>
+
+  {
+    recentPosts.length > 0 && (
+      <section class="recent-posts" aria-labelledby="recent-heading">
+        <h2 id="recent-heading" class="recent-posts-heading">
+          {copy.latestPosts}
+        </h2>
+        <ul class="recent-posts-list">
+          {recentPosts.map((post) => (
+            <li class="recent-post-item">
+              <a href={postPath(post)} class="recent-post-link">
+                <time
+                  class="recent-post-date"
+                  datetime={post.data.date.toISOString()}
+                >
+                  {post.data.date.toLocaleDateString(meta.dateLocale)}
+                </time>
+                <span class="recent-post-title">
+                  {post.data.title}
+                  {post.data.review_score !== undefined && (
+                    <span class="recent-post-score">
+                      {" "}
+                      · {post.data.review_score}/10
+                    </span>
+                  )}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="posts-container" aria-label={copy.allPosts}>
+    {
+      posts.length > 0 ? (
+        posts.map((post) => (
+          <PostArticle post={post} headingLevel="h2" includeId />
+        ))
+      ) : (
+        <p>{copy.noPosts}</p>
+      )
+    }
   </section>
 </BaseLayout>

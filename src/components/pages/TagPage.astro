@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PostCard from "../PostCard.astro";
+import PostArticle from "../PostArticle.astro";
 import {
   allAlternates,
   tagLabel,
@@ -34,7 +34,7 @@ const title = copy.tagPageTitle(label);
       posts.length > 0 ? (
         <div class="posts-container">
           {posts.map((post) => (
-            <PostCard post={post} headingLevel="h2" />
+            <PostArticle post={post} headingLevel="h2" />
           ))}
         </div>
       ) : (

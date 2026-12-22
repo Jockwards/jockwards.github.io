@@ -50,7 +50,9 @@ export const LOCALE_META: Record<
 };
 
 type UIStrings = {
-  nav: { home: string; blog: string; readingList: string; rss: string };
+  nav: { home: string; blog: string; readingList: string };
+  rss: string;
+  sitemap: string;
   homeDescription: string;
   latestPosts: string;
   noPosts: string;
@@ -76,8 +78,7 @@ type UIStrings = {
   mainNav: string;
   language: string;
   rating: (score: number) => string;
-  excerptScorePrefix: string;
-  readMore: string;
+  backToHome: string;
   translationNotice: string;
   readOriginal: string;
   viewOnTmdb: string;
@@ -96,7 +97,9 @@ type UIStrings = {
 
 export const ui: Record<Locale, UIStrings> = {
   sv: {
-    nav: { home: "Hem", blog: "Blogg", readingList: "Läslista", rss: "RSS" },
+    nav: { home: "Hem", blog: "Blogg", readingList: "Läslista" },
+    rss: "RSS",
+    sitemap: "Sidkarta",
     homeDescription:
       "En modern men lite nördig blogg om teknik, kod och slumpmässiga tankar från Jocke",
     latestPosts: "Senaste inlägg",
@@ -124,8 +127,7 @@ export const ui: Record<Locale, UIStrings> = {
     mainNav: "Huvudmeny",
     language: "Språk",
     rating: (score) => `Betyg ${score} av 10`,
-    excerptScorePrefix: "Betyg",
-    readMore: "Läs mer →",
+    backToHome: "Tillbaka till startsidan",
     translationNotice: "Det här är en AI-översättning.",
     readOriginal: "Läs originalet på svenska",
     viewOnTmdb: "Visa på TMDB",
@@ -142,7 +144,9 @@ export const ui: Record<Locale, UIStrings> = {
     tag: "Tagg",
   },
   en: {
-    nav: { home: "Home", blog: "Blog", readingList: "Reading list", rss: "RSS" },
+    nav: { home: "Home", blog: "Blog", readingList: "Reading list" },
+    rss: "RSS",
+    sitemap: "Sitemap",
     homeDescription:
       "A slightly nerdy blog about tech, code and random thoughts from Jocke",
     latestPosts: "Latest posts",
@@ -170,8 +174,7 @@ export const ui: Record<Locale, UIStrings> = {
     mainNav: "Main menu",
     language: "Language",
     rating: (score) => `Rating ${score} out of 10`,
-    excerptScorePrefix: "Rating",
-    readMore: "Read more →",
+    backToHome: "Back to home",
     translationNotice: "This is an AI translation.",
     readOriginal: "Read the original in Swedish",
     viewOnTmdb: "View on TMDB",
@@ -192,8 +195,9 @@ export const ui: Record<Locale, UIStrings> = {
       home: "Inicio",
       blog: "Blog",
       readingList: "Lista de lectura",
-      rss: "RSS",
     },
+    rss: "RSS",
+    sitemap: "Mapa del sitio",
     homeDescription:
       "Un blog un poco nerd sobre tecnología, código y pensamientos aleatorios de Jocke",
     latestPosts: "Últimas entradas",
@@ -221,8 +225,7 @@ export const ui: Record<Locale, UIStrings> = {
     mainNav: "Menú principal",
     language: "Idioma",
     rating: (score) => `Puntuación ${score} de 10`,
-    excerptScorePrefix: "Puntuación",
-    readMore: "Leer más →",
+    backToHome: "Volver al inicio",
     translationNotice: "Esta es una traducción automática.",
     readOriginal: "Leer el original en sueco",
     viewOnTmdb: "Ver en TMDB",

@@ -1,0 +1,123 @@
+---
+import { render } from "astro:content";
+import { getHardcoverData, type HardcoverData } from "../lib/hardcover";
+import { LOCALE_META, ui } from "../lib/i18n";
+import { postLocale, postPath, postSlug, type Post } from "../lib/posts";
+import { getTmdbData, type TmdbData } from "../lib/tmdb";
+import BookCard from "./BookCard.astro";
+import ReviewScore from "./ReviewScore.astro";
+import TagPill from "./TagPill.astro";
+import TmdbCard from "./TmdbCard.astro";
+
+interface Props {
+  post: Post;
+  headingLevel?: "h1" | "h2";
+  tmdbData?: TmdbData | null;
+  hardcoverData?: HardcoverData | null;
+  includeId?: boolean;
+}
+
+const {
+  post,
+  headingLevel = "h2",
+  tmdbData,
+  hardcoverData,
+  includeId = false,
+} = Astro.props;
+
+const { Content } = await render(post);
+const locale = postLocale(post);
+const meta = LOCALE_META[locale];
+const copy = ui[locale];
+const dateLabel = post.data.date.toLocaleDateString(meta.dateLocale);
+const dateTime = post.data.date.toISOString();
+const originalPath = post.data.translationOf
+  ? `/posts/${post.data.translationOf}/`
+  : null;
+
+const resolvedTmdbData =
+  tmdbData !== undefined
+    ? tmdbData
+    : post.data.tmdb_id && post.data.tmdb_type
+      ? await getTmdbData(post.data.tmdb_id, post.data.tmdb_type)
+      : null;
+
+const resolvedHardcoverData =
+  hardcoverData !== undefined
+    ? hardcoverData
+    : post.data.hardcover_id
+      ? await getHardcoverData(post.data.hardcover_id)
+      : null;
+---
+
+<article
+  class="post-article"
+  id={includeId ? postSlug(post) : undefined}
+  data-tags={post.data.tags.length ? post.data.tags.join(",") : undefined}
+>
+  <header class="post-header">
+    {
+      headingLevel === "h1" ? (
+        <h1 class="post-title">{post.data.title}</h1>
+      ) : (
+        <h2 class="post-title">
+          <a href={postPath(post)} class="post-title-link">
+            {post.data.title}
+          </a>
+        </h2>
+      )
+    }
+    <div class="post-meta">
+      <time class="post-date" datetime={dateTime}>{dateLabel}</time>
+      {
+        post.data.tags.length > 0 && (
+          <div class="post-tags">
+            {post.data.tags.map((tag) => (
+              <TagPill tag={tag} lang={locale} />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </header>
+
+  {
+    post.data.aiTranslated && (
+      <aside class="translation-notice" role="note">
+        <p>
+          {copy.translationNotice}
+          {originalPath && (
+            <>
+              {" "}
+              <a href={originalPath}>{copy.readOriginal}</a>.
+            </>
+          )}
+        </p>
+      </aside>
+    )
+  }
+
+  {
+    resolvedTmdbData ? (
+      <TmdbCard
+        data={resolvedTmdbData}
+        score={post.data.review_score}
+        lang={locale}
+      />
+    ) : resolvedHardcoverData ? (
+      <BookCard
+        data={resolvedHardcoverData}
+        score={post.data.review_score}
+        lang={locale}
+      />
+    ) : (
+      post.data.review_score !== undefined && (
+        <ReviewScore score={post.data.review_score} lang={locale} />
+      )
+    )
+  }
+
+  <div class="post-content">
+    <Content />
+  </div>
+</article>
